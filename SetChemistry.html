@@ -226,6 +226,8 @@ W = wrapSecretV1(P256_pub_K, secret)                // secrets are wrapped to it
 collectSecretChainV3(path, mode) → deriveBlobV3Keys(chain, mode, path)
   → { encKey, macKey, pathContext }
 encryptBlobV3 / decryptBlobV3 — keccak XOR stream + MAC
+encryptBlobV4WithDerivedKeys / decryptBlobV4WithDerivedKeys — the same shape, 16-byte nonce,
+  HMAC-Keccak-256 tag (16 bytes); this is the audience payload's encryptSymmetric
 
 3.2 asymmetric, v1
 wrapSecretV1(P256_pub, secret)   → { ephemeralPublicKey, iv, ciphertext, tag }
@@ -244,7 +246,7 @@ verifyEd25519Signature(pub, data, sig) → boolean
   <div class="note">
     <strong>Status in this.me 4.2.1</strong> · Kernel: this.me 4.2.1<br>
     Union (OR), intersection (AND, XOR shares) and difference (<code>minus</code>, resolved at seal time)
-    are implemented and tested in the 4.2.1 source, and not exported by the npm 4.2.1 package.
+    are implemented and tested in the source (since 4.2.0) and exported on npm since 4.5.0, not by 4.2.1–4.4.0.
     Threshold-k (Shamir) is not implemented. Status per implementation: <a href="https://neurons-me.github.io/.me/docs/Audiences.html">Audiences</a>.
   </div>
 
@@ -281,7 +283,7 @@ decrypt: requires all Kᵢ
   <p class="dim">
     <code>minus(A, K₂)</code> drops every coalition containing <code>K₂</code>
     (see <a href="https://neurons-me.github.io/.me/docs/Audiences.html">Audiences</a>). It is applied at seal time;
-    revoking from existing data means resealing with a fresh <code>S</code>. Tested in the 4.2.1 source; not exported by npm 4.2.1.
+    revoking from existing data means resealing with a fresh <code>S</code>. Tested in the source; exported on npm since 4.5.0.
   </p>
 </section>
 

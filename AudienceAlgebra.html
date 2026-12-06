@@ -295,6 +295,17 @@ V = decryptSymmetric(open(tree, keys), ciphertext)</code></pre>
     tree at depth one. The ciphertext is authenticated, so shares that combine
     to a wrong <code>K</code> end in a decrypt failure (L8), not garbage.
   </p>
+  <p class="dim">
+    <code>encryptSymmetric</code> is the kernel's v4 blob, not AES-GCM. From
+    <code>K</code>, HKDF-SHA-256 (salt <code>this.me/audience/v1</code>) gives
+    <code>encKey</code> and <code>macKey</code>. The keystream is
+    Keccak-256 blocks over <code>(label, encKey, nonce, counter, header)</code>,
+    XORed with the JSON of <code>V</code>; the tag is HMAC-Keccak-256 truncated
+    to 16 bytes, over header, nonce and ciphertext. The nonce is 16 random
+    bytes and the header <code>{ version, audience, epoch }</code> is
+    authenticated. AES-256-GCM appears only in <code>wrapSecretV1</code>, the
+    wrap at each leaf.
+  </p>
 </section>
 
 <section id="excluded">
@@ -350,25 +361,26 @@ history(team) = [ G₁, G₂ ]</code></pre>
 
 <section id="status">
   <h2 id="implementation-status">Implementation Status</h2>
-  <p>Checked against <code>neurons-me/.me</code> source, <code>Typescript/src</code>.</p>
+  <p>Checked against <code>neurons-me/.me</code> source, <code>Typescript/src</code>, tag <code>v4.5.0</code>.</p>
   <ul class="axioms">
     <li><span class="tag">wrap</span> — <span class="status">exists</span>: <code>wrapSecretV1</code> / <code>unwrapSecretV1</code> in <code>src/crypto.ts</code>, exposed as statics on <code>ME</code>. One recipient per envelope — ECDH-ES P-256 / HKDF-SHA-256 / AES-256-GCM. Wrong key, tampered ciphertext and tampered tag are rejected in <code>tests/contracts/wrapped-secret-negative.contract.test.mjs</code>.</li>
-    <li><span class="tag">OR</span> — <span class="status">by composition only</span>: several wraps of the same key. Not a declared audience.</li>
-    <li><span class="tag">AND · nesting · id(A) · groups · named group pointers</span> — <span class="status">specified here, not in the kernel</span>. <code>grep -i audience src/</code> finds nothing.</li>
+    <li><span class="tag">OR · AND · nesting · id(A) · minus · groups as values</span> — <span class="status">exists</span>: <code>sealAudience</code>, <code>openAudience</code>, <code>audienceId</code>, <code>canonicalize</code>, <code>group</code>, <code>minus</code> in <code>src/audience.ts</code>. In the source since 4.2.0. Exported on npm since 4.5.0 (<code>sealAudience</code>, <code>openAudience</code>, <code>audienceId</code> also on the default export; <code>canonicalize</code>, <code>group</code>, <code>minus</code> as ESM named exports). Not exported by 4.2.1–4.4.0.</li>
+    <li><span class="tag">named group pointers</span> — <span class="status">not in the kernel</span>. <code>group()</code> is an immutable set. <code>team → G₁</code>, <code>team → G₂</code> and <code>history(team)</code> are specified here only. Revocation is a new seal with a higher <code>epoch</code>.</li>
   </ul>
   <p class="dim">
-    <code>AudienceBlobV1</code> in <a href="./SetChemistry.html#blob-format">SetChemistry</a>
-    is a spec, not kernel code, and it is flat: a list of members. It will need
-    to grow into a tree. The README's <code>audienceSeed</code> is an example
+    <code>AudienceEnvelopeV1</code> in <a href="./SetChemistry.html#blob-format">SetChemistry</a>
+    is the sealed format, a tree of <code>leaf</code>, <code>or</code> and
+    <code>and</code> nodes. The README's <code>audienceSeed</code> is an example
     in the README, not a kernel export. The real <code>wrapSecretV1</code>
     takes <code>{ secret, recipientPublicKey, kid, class }</code>; the
     pseudo-code above uses SetChemistry's short form.
   </p>
   <div class="note open">
-    The laws above become the test contract
+    The laws above are the test contract
     <code>tests/Security/audience-algebra.test.ts</code> in
-    <code>neurons-me/.me</code>. Planned, not written. <code>OR</code> cases can
-    run today by composition; <code>AND</code> cases are marked todo.
+    <code>neurons-me/.me</code>: 16 cases, L1–L9 plus the OR / AND / nesting /
+    tamper / revocation / group cases, 16 passed. It imports
+    <code>src/audience.ts</code> directly.
   </div>
 </section>
 
