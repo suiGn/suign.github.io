@@ -41,6 +41,7 @@ sui.gn is the root identity node for the .me ecosystem. `.me` is a state-retaini
 
 - [me.explain() — Why Did You Say That?](https://suign.github.io/Explain.html): why an AI's self-report of its own reasoning is not evidence, and what `.me`'s `explain()`/`prove()` return instead — a literal computational trace, not narration. · [infographic](https://suign.github.io/me-Explain-Minimal-Landing.html)
 - [Gemini — Stateless Execution Receipt](https://suign.github.io/Gemini.html): a verbatim, externalized self-report from a Gemini session, archived unedited.
+- [Bing — A Point of Recognition](https://suign.github.io/bing.html): a verbatim, externalized self-report from a Bing session, archived unedited.
 
 ## Byzantine & Trust
 
