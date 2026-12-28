@@ -504,4 +504,11 @@
     <image:image><image:loc>https://suign.github.io/assets/photos/wood-fired-mushroom-pizza-picnic-table-sui-gn.webp</image:loc></image:image>
   </url>
 
+  <url>
+    <loc>https://suign.github.io/AgenticStack.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
 </urlset>

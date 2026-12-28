@@ -1,0 +1,655 @@
+---
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" type="image/png" href="./assets/imgs/smileyFace.png">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K8P3CX82"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+<title>Agentic AI Stack: Orchestration, Evals, Memory, Sub-Agents</title>
+<meta name="description" content="Agentic AI stack specification: agent orchestration, LLM evals, sub-agents, model routing, context compaction, self-healing and agent memory.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://suign.github.io/AgenticStack.html">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="sui.gn">
+<meta property="og:title" content="Agentic AI Stack: Orchestration, Evals, Memory, Sub-Agents">
+<meta property="og:description" content="Agentic AI stack specification: agent orchestration, LLM evals, sub-agents, model routing, context compaction, self-healing and agent memory.">
+<meta property="og:url" content="https://suign.github.io/AgenticStack.html">
+<meta property="og:image" content="https://suign.github.io/assets/imgs/smileyFace.png">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Agentic AI Stack: Orchestration, Evals, Memory, Sub-Agents">
+<meta name="twitter:description" content="Agentic AI stack specification: agent orchestration, LLM evals, sub-agents, model routing, context compaction, self-healing and agent memory.">
+<meta name="twitter:image" content="https://suign.github.io/assets/imgs/smileyFace.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "TechArticle",
+      "@id": "https://suign.github.io/AgenticStack.html#article",
+      "headline": "Agentic AI Stack: Orchestration, Evals, Memory, Sub-Agents",
+      "name": "Agentic AI Stack",
+      "url": "https://suign.github.io/AgenticStack.html",
+      "mainEntityOfPage": "https://suign.github.io/AgenticStack.html",
+      "inLanguage": "en",
+      "datePublished": "2026-12-28",
+      "dateModified": "2026-12-28",
+      "author": {
+        "@type": "Person",
+        "@id": "https://suign.github.io/sui-Gn.html#identity",
+        "name": "sui.gn",
+        "url": "https://suign.github.io/sui-Gn.html"
+      },
+      "description": "Agentic AI stack specification: agent orchestration, LLM evals, sub-agents, model routing, context compaction, self-healing and agent memory.",
+      "keywords": [
+        "AI agent orchestration",
+        "LLM evals",
+        "Agent swarm",
+        "Sub-agent",
+        "Model routing",
+        "Context compaction",
+        "Self-healing",
+        "Agent memory",
+        "Recursive self-improvement",
+        "Agent factory",
+        "multi-agent systems",
+        "Neuroverse",
+        ".me"
+      ],
+      "image": "https://suign.github.io/assets/imgs/smileyFace.png",
+      "about": {
+        "@id": "https://suign.github.io/AgenticStack.html#terms"
+      }
+    },
+    {
+      "@type": "DefinedTermSet",
+      "@id": "https://suign.github.io/AgenticStack.html#terms",
+      "name": "Agentic AI stack terms",
+      "hasDefinedTerm": [
+        {
+          "@type": "DefinedTerm",
+          "name": "AI agent orchestration",
+          "description": "Assignment of tasks to agents, collection of evidence and control of iterations.",
+          "url": "https://suign.github.io/AgenticStack.html#agent-orchestrator"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "LLM evals",
+          "description": "Comparison of the state produced by predicted operations with the state produced by expected operations.",
+          "url": "https://suign.github.io/AgenticStack.html#evals"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Agent swarm",
+          "description": "Multiple agents coordinated through shared state.",
+          "url": "https://suign.github.io/AgenticStack.html#agent-swarm"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Sub-agent",
+          "description": "Executor with its own key, limited by a scoped grant.",
+          "url": "https://suign.github.io/AgenticStack.html#sub-agents"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Model routing",
+          "description": "Selection of an eligible model or runtime by policy, capability, availability, budget and recorded outcomes.",
+          "url": "https://suign.github.io/AgenticStack.html#model-routing"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Context compaction",
+          "description": "Reduction of model input while durable state is preserved.",
+          "url": "https://suign.github.io/AgenticStack.html#context-compaction"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Self-healing",
+          "description": "Automatic recovery at state, infrastructure and agent level.",
+          "url": "https://suign.github.io/AgenticStack.html#self-healing"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Agent memory",
+          "description": "Addressable persistent state retrieved by path.",
+          "url": "https://suign.github.io/AgenticStack.html#token-efficiency"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Recursive self-improvement",
+          "description": "Improvement of a system by its own evaluated outcomes.",
+          "url": "https://suign.github.io/AgenticStack.html#recursive-self-improvement"
+        },
+        {
+          "@type": "DefinedTerm",
+          "name": "Agent factory",
+          "description": "Programmatic creation of reproducible agent execution environments.",
+          "url": "https://suign.github.io/AgenticStack.html#agent-factory"
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #0b0c10;
+    --card: rgba(31, 40, 51, 0.45);
+    --fg: #c5c6c7;
+    --fg-dim: #a9b7c6;
+    --accent: #ffffff;
+    --accent-dim: #aaaaaa;
+    --border: rgba(31, 40, 51, 0.9);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: ui-monospace, "SF Mono", "Menlo", "Consolas", "Liberation Mono", monospace;
+    font-size: 15px;
+    line-height: 1.65;
+  }
+  body {
+    max-width: 840px;
+    margin: 0 auto;
+    padding: 48px 20px 96px;
+    background:
+      radial-gradient(ellipse 900px 500px at 50% -10%, rgba(255, 255, 255, 0.08), transparent 60%),
+      var(--bg);
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
+  a:hover { color: #ffffff; border-bottom-color: var(--accent); }
+
+  .topnav { margin-bottom: 20px; }
+  .topnav .back-link { color: var(--fg-dim); border-bottom: none; font-size: 13px; }
+  .topnav .back-link:hover { color: var(--accent); }
+
+  header.banner {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    margin-bottom: 20px;
+    background: var(--card);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+  header.banner .prompt { color: var(--fg-dim); font-size: 13px; }
+  header.banner h1 {
+    color: #ffffff;
+    font-size: 1.4rem;
+    margin: 8px 0 16px;
+    letter-spacing: 0.01em;
+  }
+  header.banner p { color: var(--fg); margin: 0; }
+
+  section { margin-bottom: 44px; }
+  h2 {
+    color: #ffffff;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 8px;
+    margin-bottom: 16px;
+  }
+  h2::before { content: "## "; color: var(--accent-dim); }
+
+  p { color: var(--fg); }
+  .dim { color: var(--fg-dim); }
+  code { color: #ffffff; }
+  pre {
+    background: rgba(31, 40, 51, 0.6);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    overflow-x: auto;
+    margin: 15px 0;
+    font-size: 13.5px;
+    color: #ffffff;
+  }
+
+  ul.plain { padding-left: 22px; }
+  ul.plain li { margin-bottom: 10px; }
+
+  .note {
+    border-left: 3px solid var(--accent-dim);
+    padding: 14px 18px;
+    margin: 15px 0;
+    color: var(--fg);
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 0 8px 8px 0;
+    font-size: 14px;
+  }
+  .note.open { border-left-color: #a3a3ad; background: rgba(255, 255, 255, 0.03); }
+
+  footer {
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--fg-dim);
+    font-size: 13px;
+  }
+  footer .prompt { color: var(--fg-dim); }
+
+  .tw { overflow-x: auto; margin: 15px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { text-align: left; vertical-align: top; padding: 8px 14px 8px 0; border-bottom: 1px solid var(--border); }
+  th { color: #ffffff; font-weight: 600; }
+  th[scope="row"] { white-space: nowrap; }
+  h3 { color: #ffffff; font-size: 0.95rem; margin: 26px 0 8px; }
+  section { scroll-margin-top: 70px; }
+  .toc { columns: 2; padding-left: 22px; margin: 0; }
+  .toc li { margin-bottom: 6px; break-inside: avoid; }
+  .source { color: var(--fg-dim); font-size: 13px; }
+  @media (max-width: 560px) {
+    .toc { columns: 1; }
+    table { font-size: 12px; line-height: 1.5; }
+    th, td { padding-right: 8px; overflow-wrap: break-word; }
+    th[scope="row"] { white-space: normal; min-width: 84px; }
+    td:last-child, th:last-child { padding-right: 0; }
+    pre { font-size: 11.5px; padding: 12px; }
+  }
+</style>
+</head>
+<body>
+{% include sidebar.html %}
+
+<nav class="topnav">
+  <a href="./index.html" class="back-link">← back home</a>
+</nav>
+
+<header class="banner">
+  <div class="prompt">$ stack --scope agents --status</div>
+  <h1>AGENTIC AI STACK</h1>
+  <p>Components of an AI agent system and their implementation in Neuroverse: orchestration, evals, <a href="https://neurons-me.github.io/.me/Demos/Robots/Swarm/">swarms</a>, sub-agents, model routing, memory, compaction and self-healing.</p>
+</header>
+
+<section id="contents">
+  <h2>Contents</h2>
+  <ul class="toc">
+    <li><a href="#stack">Agentic Stack: Components and Status</a></li>
+    <li><a href="#architecture">Multi-Agent Architecture</a></li>
+    <li><a href="#self-healing">Self-Healing Systems</a></li>
+    <li><a href="#evals">LLM Evals: State-Based Evaluation</a></li>
+    <li><a href="#agent-swarm">Agent Swarm and Stigmergic Coordination</a></li>
+    <li><a href="#sub-agents">Sub-Agents, Roles and Permissions</a></li>
+    <li><a href="#worktrees">Git Worktrees and Agent Isolation</a></li>
+    <li><a href="#model-routing">LLM Model Routing</a></li>
+    <li><a href="#token-efficiency">Token Efficiency and Agent Memory</a></li>
+    <li><a href="#context-compaction">Context Compaction</a></li>
+    <li><a href="#recursive-self-improvement">Recursive Self-Improvement (RSI)</a></li>
+    <li><a href="#agent-factory">Agent Factory</a></li>
+    <li><a href="#agent-orchestrator">AI Agent Orchestrator</a></li>
+    <li><a href="#meshia">Relation to The Meshia</a></li>
+  </ul>
+</section>
+
+<section id="stack">
+  <h2>Agentic Stack: Components and Status</h2>
+<p>Each component of an AI agent system maps to a Neuroverse mechanism. Status describes the current source.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">Component</th><th scope="col">Neuroverse mechanism</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="#self-healing">Self-healing</a></th><td>Reactive derivations, runtime health, adaptive routing, bounded repair</td><td>Partial</td></tr>
+<tr><th scope="row"><a href="#evals">Evals</a></th><td><code>.me</code> state comparison, deterministic execution, regression tests</td><td>Foundation implemented</td></tr>
+<tr><th scope="row"><a href="#agent-swarm">Agent swarm</a></th><td>Multiple agents over shared semantic state. Demos: <a href="https://neurons-me.github.io/.me/Demos/Robots/Swarm/">Rescue Swarm</a>, <a href="https://neurons-me.github.io/.me/Demos/SmartCities/SelfCleaningCity/">Self-Cleaning City</a></td><td>Prototype</td></tr>
+<tr><th scope="row"><a href="#sub-agents">Sub-agents</a></th><td>Executors with separate keys and scoped grants</td><td>Foundation implemented</td></tr>
+<tr><th scope="row"><a href="#sub-agents">Roles</a></th><td>Claims, grants, audiences, execution policies</td><td>Partial</td></tr>
+<tr><th scope="row"><a href="#worktrees">Worktrees</a></th><td>Git worktrees, contextual mounts, isolated runtimes</td><td>Partial</td></tr>
+<tr><th scope="row"><a href="#model-routing">Model routing</a></th><td>Provider adapters, adaptive selection</td><td>Components implemented</td></tr>
+<tr><th scope="row"><a href="#token-efficiency">Token efficiency</a></th><td>Addressable memory, selective retrieval, deterministic computation</td><td>Foundation implemented</td></tr>
+<tr><th scope="row"><a href="#context-compaction">Compaction</a></th><td>Persistent state, snapshots, contextual reconstruction</td><td>Partial</td></tr>
+<tr><th scope="row"><a href="#recursive-self-improvement">RSI</a></th><td>Outcome feedback, cumulative learning</td><td>Early foundation</td></tr>
+<tr><th scope="row"><a href="#agent-factory">Agent factory</a></th><td>Programmatic creation of kernels, runtimes, environments</td><td>Components implemented</td></tr>
+<tr><th scope="row"><a href="#agent-orchestrator">Orchestrator</a></th><td>Coordination across identities, tasks, models, runtimes</td><td>Not integrated</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="architecture">
+  <h2>Multi-Agent Architecture</h2>
+<p>Target architecture. The orchestration and agent lifecycle layers are not integrated.</p>
+<pre><code>                    Human
+                      │
+                    .GUI
+                      │
+                Orchestrator
+                      │
+      ┌───────────────┼───────────────┐
+   Factory       Model router       Evals
+      └───────────────┼───────────────┘
+                 Agent swarm
+      ┌───────────────┼───────────────┐
+  Executor A      Executor B      Executor C
+  role            role            role
+  worktree        worktree        worktree
+      └───────────────┼───────────────┘
+                   cleaker
+                      │
+                     NRP
+                      │
+                   netget
+      ┌───────────────┼───────────────┐
+   monad A         monad B         monad C
+     .me             .me             .me
+      └───────────────┼───────────────┘
+              Persistent state</code></pre>
+<div class="tw"><table>
+<thead><tr><th scope="col">Layer</th><th scope="col">Function</th></tr></thead>
+<tbody>
+<tr><th scope="row"><code>.me</code></th><td>Semantic state, derivations, encrypted audiences</td></tr>
+<tr><th scope="row">monad</th><td>Runtime that serves a namespace</td></tr>
+<tr><th scope="row">netget</th><td>Gateway: routes hostnames to monads</td></tr>
+<tr><th scope="row">NRP</th><td>Namespace Resolution Protocol: resolves <code>me://</code> paths</td></tr>
+<tr><th scope="row">cleaker</th><td>Binds an identity to a namespace</td></tr>
+<tr><th scope="row"><code>.GUI</code></th><td>Human interface</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="self-healing">
+  <h2>Self-Healing Systems</h2>
+<p>Self-healing is defined at three levels: state, infrastructure, agent.</p>
+<h3>State</h3>
+<p>A change propagates to its dependents only. Recomputation is deterministic and requires no model inference. Cost: <a href="./WhatIsOK.html">O(k)</a> in the number of affected dependents.</p>
+<pre><code>me.order.coffee(45);
+me.order.bread(20);
+me.order["="]("total", "coffee + bread");
+me("order.total");      // 65
+
+me.order.bread(25);
+me("order.total");      // 70</code></pre>
+<h3>Infrastructure</h3>
+<ul class="plain">
+<li>Stale runtime detection. Default threshold: 300 s.</li>
+<li>Candidate scoring and selection.</li>
+<li>Execution outcome recording.</li>
+<li>Routing weight adjustment.</li>
+<li>Quorum and divergence detection between responding monads.</li>
+</ul>
+<p>Full recovery additionally requires runtime authorization, state continuity and retry semantics.</p>
+<h3>Agent</h3>
+<pre><code>execute → evaluate → classify failure → propose correction
+        → isolated execution → evaluate → accept | retry | escalate</code></pre>
+<p>Implemented instance: the LLMS parser. The model proposes operations. A validator checks them. A temporary kernel executes them. Rejected proposals receive at most two repair attempts.</p>
+<p class="source">Source: <a href="https://github.com/neurons-me/monad/blob/main/Typescript/src/kernel/meshSelect.ts">meshSelect.ts</a>, <a href="https://github.com/neurons-me/monad/blob/main/Typescript/src/kernel/synthesis.ts">synthesis.ts</a>, <a href="https://github.com/neurons-me/.me/blob/main/LLMS/typescript/src/parse.ts">parse.ts</a></p>
+</section>
+
+<section id="evals">
+  <h2>LLM Evals: State-Based Evaluation</h2>
+<p>Evaluation compares the state produced by predicted operations with the state produced by expected operations. Textual equality is not required.</p>
+<pre><code>A:  subtotal * 0.10
+B:  subtotal / 10
+
+A ≠ B                  as expressions
+state(A) = state(B)    for the evaluated inputs</code></pre>
+<p>Recorded run: 30 items, 15 English and 15 Spanish. Model: <code>muse-spark-1.3</code>. Date: 2026-10-29.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+<tbody>
+<tr><th scope="row">Valid operations</th><td>30/30</td></tr>
+<tr><th scope="row">Exact expected operations</th><td>22/30</td></tr>
+<tr><th scope="row">Equivalent final state</th><td>24/30</td></tr>
+<tr><th scope="row">Correct confirmation requirement</th><td>30/30</td></tr>
+</tbody></table></div>
+<h3>Agent evaluation metrics</h3>
+<div class="tw"><table>
+<thead><tr><th scope="col">Metric</th><th scope="col">Condition measured</th></tr></thead>
+<tbody>
+<tr><th scope="row">Correctness</th><td>Expected state materialized</td></tr>
+<tr><th scope="row">Integrity</th><td>Unrelated branches unchanged</td></tr>
+<tr><th scope="row">Authorization</th><td>Executor remained within its grants</td></tr>
+<tr><th scope="row">Efficiency</th><td>Tokens and operations consumed</td></tr>
+<tr><th scope="row">Latency</th><td>Execution time</td></tr>
+<tr><th scope="row">Regression</th><td>Prior behavior preserved</td></tr>
+<tr><th scope="row">Reproducibility</th><td>Result can be reconstructed</td></tr>
+</tbody></table></div>
+<p class="source">Source: <a href="https://github.com/neurons-me/.me/blob/main/LLMS/eval/results/meta-muse-spark-1.3-2026-10-29.json">recorded results</a>, <a href="https://github.com/neurons-me/.me/blob/main/LLMS/typescript/src/score.ts">score.ts</a></p>
+</section>
+
+<section id="agent-swarm">
+  <h2>Agent Swarm and Stigmergic Coordination</h2>
+<p>Stigmergic coordination: agents coordinate through changes in shared state, not through direct message exchange.</p>
+<pre><code>agent A → writes observation → shared state changes
+        → agent B becomes eligible → agent B executes</code></pre>
+<h3>Swarm simulations</h3>
+<div class="tw"><table>
+<thead><tr><th scope="col">Demo</th><th scope="col">Agents</th><th scope="col">Shared state</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://neurons-me.github.io/.me/Demos/Robots/Swarm/">Rescue Swarm</a></th><td>Drones</td><td>Positions, battery, signal, search zones, rescue priority, ETA</td></tr>
+<tr><th scope="row"><a href="https://neurons-me.github.io/.me/Demos/SmartCities/SelfCleaningCity/">Self-Cleaning City</a></th><td>Waste robots</td><td>Bin fill level, district averages, battery, load, target, ETA</td></tr>
+</tbody></table></div>
+<p>Both simulations are held in a <code>.me</code> kernel. The <a href="https://neurons-me.github.io/.me/Demos/Robots/Swarm/">swarm</a> state model maps to an AI <a href="https://neurons-me.github.io/.me/Demos/SmartCities/SelfCleaningCity/">agent swarm</a>.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">Rescue Swarm</th><th scope="col">AI agent swarm</th></tr></thead>
+<tbody>
+<tr><th scope="row">Drone</th><td>Agent</td></tr>
+<tr><th scope="row">Battery</th><td>Token or spending budget</td></tr>
+<tr><th scope="row">Signal</th><td>Runtime availability</td></tr>
+<tr><th scope="row">Search zone</th><td>Assigned scope</td></tr>
+<tr><th scope="row">Victim</th><td>Pending task</td></tr>
+<tr><th scope="row">Rescue priority</th><td>Task priority</td></tr>
+<tr><th scope="row">ETA</th><td>Estimated completion</td></tr>
+<tr><th scope="row">Coverage</th><td>Evaluation coverage</td></tr>
+<tr><th scope="row">Rescuer pointer</th><td>Assigned executor</td></tr>
+</tbody></table></div>
+<p>The simulations implement the state model. An autonomous LLM swarm also requires scheduling, execution and coordination.</p>
+</section>
+
+<section id="sub-agents">
+  <h2>Sub-Agents, Roles and Permissions</h2>
+<p>Two forms are defined.</p>
+<ul class="plain">
+<li><strong>Independent agent:</strong> own namespace, own identity, own history.</li>
+<li><strong>Delegated sub-agent:</strong> executor key under the owner’s namespace, limited by a grant.</li>
+</ul>
+<pre><code>&lt;owner-namespace&gt;
+└── agents
+    ├── architect
+    ├── programmer
+    ├── reviewer
+    ├── researcher
+    └── operator</code></pre>
+<div class="tw"><table>
+<thead><tr><th scope="col">Concept</th><th scope="col">Defines</th></tr></thead>
+<tbody>
+<tr><th scope="row">Identity</th><td>Who performed the operation</td></tr>
+<tr><th scope="row">Role</th><td>Assigned responsibility</td></tr>
+<tr><th scope="row">Grant</th><td>Permitted operations and path</td></tr>
+<tr><th scope="row">Audience</th><td>Encrypted content the executor can open</td></tr>
+<tr><th scope="row">Execution policy</th><td>Model providers permitted to receive the content</td></tr>
+</tbody></table></div>
+<p>Read access and provider disclosure are separate permissions. An executor can be authorized to open a document and not authorized to send it to an external LLM provider. Delegated writes are implemented in monad. Execution policy is specified; executor enforcement is pending.</p>
+<p class="source">Source: <a href="https://github.com/neurons-me/monad/blob/main/Typescript/src/claim/writeGrants.ts">writeGrants.ts</a>, <a href="https://github.com/neurons-me/all.this/blob/main/docs/AgentRules.md">AgentRules.md</a>, <a href="./AudienceAlgebra.html">Audience Algebra</a></p>
+</section>
+
+<section id="worktrees">
+  <h2>Git Worktrees and Agent Isolation</h2>
+<div class="tw"><table>
+<thead><tr><th scope="col">Layer</th><th scope="col">Isolation mechanism</th></tr></thead>
+<tbody>
+<tr><th scope="row">Source code</th><td>Git worktree</td></tr>
+<tr><th scope="row">Semantic memory</th><td>cleaker contextual mount</td></tr>
+<tr><th scope="row">Runtime</th><td>Separate monad or disposable environment</td></tr>
+</tbody></table></div>
+<p>A Git worktree separates working files between branches of one repository. It is not a security boundary. Process and filesystem permissions are a separate layer.</p>
+<pre><code>task
+├── git worktree
+├── contextual memory
+├── runtime environment
+├── assigned executor
+├── evaluation requirements
+└── result</code></pre>
+</section>
+
+<section id="model-routing">
+  <h2>LLM Model Routing</h2>
+<p>monad scores candidate runtimes with three signals. Weights adjust according to execution outcomes, globally and per namespace.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">Signal</th><th scope="col">Initial weight</th></tr></thead>
+<tbody>
+<tr><th scope="row">Latency</th><td>0.25</td></tr>
+<tr><th scope="row">Recency</th><td>0.35</td></tr>
+<tr><th scope="row">Resonance</th><td>0.40</td></tr>
+</tbody></table></div>
+<p>The current algorithm selects monad runtimes. LLMS includes provider adapters for Meta, OpenAI and Grok. Selection between LLM providers is proposed:</p>
+<pre><code>eligible = available models
+         − prohibited by execution policy
+         − incompatible with required tools
+         − insufficient context capacity
+         − outside budget
+
+eligible → score → execute → evaluate → update history</code></pre>
+<div class="tw"><table>
+<thead><tr><th scope="col">Task</th><th scope="col">Route</th></tr></thead>
+<tbody>
+<tr><th scope="row">Arithmetic</th><td><code>.me</code> kernel, no model</td></tr>
+<tr><th scope="row">Structured lookup</th><td><code>.me</code> path resolution, no model</td></tr>
+<tr><th scope="row">Regression verification</th><td>Deterministic test runner, no model</td></tr>
+<tr><th scope="row">Private document classification</th><td>Authorized local model</td></tr>
+<tr><th scope="row">Simple extraction</th><td>Small model</td></tr>
+<tr><th scope="row">Complex architecture</th><td>High-capability reasoning model</td></tr>
+<tr><th scope="row">Independent review</th><td>Second eligible model</td></tr>
+</tbody></table></div>
+<p>Inference is not required when the state can be calculated, retrieved or derived.</p>
+<p class="source">Source: <a href="https://github.com/neurons-me/monad/blob/main/Typescript/src/kernel/adaptiveWeights.ts">adaptiveWeights.ts</a>, <a href="https://github.com/neurons-me/monad/blob/main/Typescript/src/kernel/scoring.ts">scoring.ts</a>, <a href="https://github.com/neurons-me/.me/tree/main/LLMS/typescript/src/adapters">LLMS adapters</a></p>
+</section>
+
+<section id="token-efficiency">
+  <h2>Token Efficiency and Agent Memory</h2>
+<p>Persistent agent memory is addressable state. An agent resolves the required branches instead of loading the complete conversation.</p>
+<pre><code>me://&lt;namespace&gt;/projects.cleaker.version
+me://&lt;namespace&gt;/projects.cleaker.decisions
+me://&lt;namespace&gt;/projects.cleaker.pending
+me://&lt;namespace&gt;/projects.cleaker.evals</code></pre>
+<pre><code>token cost = total tokens / verified outcomes
+
+total tokens = orchestrator + sub-agents + retries + evaluations</code></pre>
+<p>Reference: Anthropic reports that its multi-agent systems use approximately 15 times the tokens of chat interactions.</p>
+<p class="source">Source: <a href="https://www.anthropic.com/research/multi-agent-research-system">Anthropic, multi-agent research system</a></p>
+</section>
+
+<section id="context-compaction">
+  <h2>Context Compaction</h2>
+<div class="tw"><table>
+<thead><tr><th scope="col">Operation</th><th scope="col">Effect</th></tr></thead>
+<tbody>
+<tr><th scope="row">Context compaction</th><td>Reduces model input</td></tr>
+<tr><th scope="row">Semantic consolidation</th><td>Records durable facts and decisions</td></tr>
+<tr><th scope="row">History compaction</th><td>Reduces retained events under retention rules</td></tr>
+</tbody></table></div>
+<pre><code>session → decisions, observations, verified facts, hypotheses,
+          open questions, artifacts, execution evidence
+        → persistent .me state
+
+new session → resolve identity and permissions
+            → retrieve relevant state
+            → inspect pending tasks
+            → continue execution</code></pre>
+<p>A summary retains the access restrictions of its source. Compaction does not change the audience of private content.</p>
+<p class="source">Source: <a href="https://github.com/neurons-me/all.this/blob/main/docs/AgentsInTheTree.md#9-memory-across-sessions">AgentsInTheTree.md §9</a>, <a href="https://github.com/neurons-me/all.this/blob/main/docs/AgentRules.md">AgentRules.md R2</a>, <a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Anthropic, context engineering</a></p>
+</section>
+
+<section id="recursive-self-improvement">
+  <h2>Recursive Self-Improvement (RSI)</h2>
+<div class="tw"><table>
+<thead><tr><th scope="col">Level</th><th scope="col">Capability</th><th scope="col">Status</th></tr></thead>
+<tbody>
+<tr><th scope="row">1</th><td>Record previous outcomes</td><td>Implemented</td></tr>
+<tr><th scope="row">2</th><td>Adjust selection from outcomes</td><td>Implemented in monad routing</td></tr>
+<tr><th scope="row">3</th><td>Improve prompts and workflows through evals</td><td>Partial</td></tr>
+<tr><th scope="row">4</th><td>Propose changes to its own software</td><td>Available through coding agents</td></tr>
+<tr><th scope="row">5</th><td>Verify and promote changes automatically</td><td>Proposed</td></tr>
+<tr><th scope="row">6</th><td>Improve the improvement mechanism</td><td>Research</td></tr>
+</tbody></table></div>
+<pre><code>observe failure → record regression → create worktree
+  → assign executor → generate candidate → run evals
+  → independent review → compare with baseline
+  → approve | reject → preserve evidence</code></pre>
+<p>Requirements for full RSI: independent measurement, protected evaluation criteria, rollback, and limits on self-modification. Initial scope: workflows and routing policies.</p>
+</section>
+
+<section id="agent-factory">
+  <h2>Agent Factory</h2>
+<p>A factory creates reproducible execution environments. Proposed interface:</p>
+<pre><code>const agent = factory.create({
+  role: "reviewer",
+  namespace: "&lt;namespace&gt;",
+  task: "cleaker-mount-isolation",
+  permissions: ["read", "evaluate"],
+  budget: { tokens: 20000, retries: 2 }
+});</code></pre>
+<p>Provisioned resources: identity, memory context, role, grants, execution policy, model, tools, worktree, budget, evaluation requirements. On completion, temporary resources are released. Authorized results and evidence are retained.</p>
+</section>
+
+<section id="agent-orchestrator">
+  <h2>AI Agent Orchestrator</h2>
+<p>The orchestrator assigns tasks, collects evidence and determines whether another iteration is required. Patterns: orchestrator–workers, evaluator–optimizer. Status: proposed. Each task is an addressable, persistent node:</p>
+<pre><code>me://&lt;namespace&gt;/projects.cleaker.tasks.task42
+
+{
+  objective: "Isolate contextual mounts",
+  status: "review",
+  implementer: "executor-a",
+  reviewer: "executor-b",
+  worktree: "cleaker/mount-isolation",
+  evaluations: {
+    namespace: "passed",
+    isolation: "passed",
+    wildcardIntegrity: "failed"
+  },
+  approval: "pending"
+}</code></pre>
+<p>The implementer executes authorized work and records the result. The reviewer verifies the evidence independently. Merge, publication and deployment require human approval.</p>
+<h3>Package boundary</h3>
+<p>Proposed package: <code>this.agents</code>. Agent vocabulary remains outside the <code>.me</code> kernel.</p>
+<pre><code>packages/agents/
+├── executor
+├── orchestrator
+├── factory
+├── roles
+├── policies
+├── router
+├── context
+├── evaluations
+├── worktrees
+└── recovery</code></pre>
+</section>
+
+<section id="meshia">
+  <h2>Relation to The Meshia</h2>
+<p><a href="./Meshia.html">The Meshia</a> defines cumulative coordination: AI instances resolve against, and write to, a shared durable history. The agentic stack specifies the execution components for that condition.</p>
+<div class="tw"><table>
+<thead><tr><th scope="col">Component</th><th scope="col">Property</th></tr></thead>
+<tbody>
+<tr><th scope="row"><a href="https://neurons-me.github.io/.me/Demos/Robots/Swarm/">Swarm</a></th><td>Parallel execution</td></tr>
+<tr><th scope="row">Orchestrator</th><td>Coordination</td></tr>
+<tr><th scope="row">Factory</th><td>Reproducible execution</td></tr>
+<tr><th scope="row">Roles</th><td>Specialization</td></tr>
+<tr><th scope="row">Grants</th><td>Authority</td></tr>
+<tr><th scope="row">Audiences</th><td>Confidentiality</td></tr>
+<tr><th scope="row">Evals</th><td>Measurement</td></tr>
+<tr><th scope="row">Worktrees</th><td>Isolation</td></tr>
+<tr><th scope="row">Model router</th><td>Allocation</td></tr>
+<tr><th scope="row">Compaction</th><td>Continuity across bounded contexts</td></tr>
+<tr><th scope="row">Self-healing</th><td>Recovery</td></tr>
+<tr><th scope="row">RSI</th><td>Improvement of the system</td></tr>
+</tbody></table></div>
+</section>
+
+<footer>
+  <div class="prompt">$ exit</div>
+  <p>Declared by sui.gn · <a href="./sui-Gn.html">whois.me</a></p>
+  {% include social-footer.html %}
+</footer>
+
+</body>
+</html>
